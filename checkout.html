@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — GadgetBoX</title>
+  <meta name="description" content="Choose how to pay and where to deliver your GadgetBoX order.">
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-checkout">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header site-header--shop">
+    <div class="nav container">
+      <a href="index.html" class="brand" aria-label="GadgetBoX home">
+        <img src="assets/icons/logo.svg" width="37" height="42" alt="">
+        <span class="brand__name">Gadget<span>BoX</span></span>
+      </a>
+
+      <nav class="nav__links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <form class="search" role="search" id="searchForm" action="shop.html">
+        <img src="assets/icons/search.svg" width="24" height="24" alt="">
+        <label for="searchInput" class="visually-hidden">Search for products</label>
+        <input type="search" id="searchInput" name="q" placeholder="Search for products..." autocomplete="off">
+      </form>
+
+      <div class="nav__actions">
+        <a href="wishlist.html" class="nav-icon nav-icon--wishlist" aria-label="Wishlist">
+          <img src="assets/icons/nav-wishlist.svg" width="32" height="32" alt="">
+        </a>
+        <a href="cart.html" class="nav-icon nav-icon--cart cart-btn" aria-label="Cart, 0 items" id="cartBtn">
+          <img class="nav-icon__desk" src="assets/icons/nav-cart.svg" width="32" height="32" alt="">
+          <img class="nav-icon__mob" src="assets/icons/cart.svg" width="28" height="28" alt="">
+          <span class="cart-btn__count" id="cartCount">0</span>
+        </a>
+        <a href="account.html" class="nav-icon nav-icon--account" aria-label="My account">
+          <img src="assets/icons/nav-account.svg" width="32" height="32" alt="">
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="mobile-menu__auth">
+        <a href="#" class="btn btn--dark">Sign Up</a>
+        <a href="#" class="btn btn--primary">Log In</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="co container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li aria-current="page">Payment</li>
+      </ol>
+    </nav>
+
+    <div class="co__layout" id="coLayout">
+      <!-- ============ PAYMENT + DELIVERY ============ -->
+      <form class="co-panel" id="checkoutForm" novalidate>
+        <a href="cart.html" class="co-back-link"><img src="assets/icons/chevron-left.svg" width="20" height="20" alt="">Back</a>
+        <h1 class="co-title">Payment</h1>
+
+        <fieldset class="co-type">
+          <legend class="visually-hidden">Payment type</legend>
+          <label class="co-radio"><input type="radio" name="paytype" value="online" checked><span>Pay Online</span></label>
+          <label class="co-radio"><input type="radio" name="paytype" value="cod"><span>Cash On Delivery</span></label>
+        </fieldset>
+
+        <div class="co-divider" role="presentation"></div>
+
+        <fieldset class="co-section co-methods" id="methodsSection">
+          <legend class="co-section__title">Choose payment method</legend>
+          <div class="co-methods__list">
+            <label class="co-method">
+              <input type="radio" name="method" value="bKash" checked>
+              <span class="co-method__card"><img class="co-method__logo co-method__logo--bkash" src="assets/images/pay-bkash.png" width="144" height="66" alt="bKash"></span>
+            </label>
+            <label class="co-method">
+              <input type="radio" name="method" value="Rocket">
+              <span class="co-method__card"><img class="co-method__logo co-method__logo--rocket" src="assets/images/pay-rocket.png" width="138" height="138" alt="Rocket"></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="co-section co-addresses">
+          <legend class="co-section__title">Delivery Address</legend>
+          <div class="co-addresses__list" id="addressList"></div>
+          <button type="button" class="co-add-address" id="addAddress">+ Add new address</button>
+        </fieldset>
+
+        <p class="co-error" id="coError" role="alert"></p>
+
+        <div class="co-actions">
+          <a href="cart.html" class="co-btn co-btn--back">Back</a>
+          <button type="submit" class="co-btn co-btn--place">Place order</button>
+        </div>
+      </form>
+
+      <!-- ============ SUMMARY ============ -->
+      <aside class="co-summary" aria-labelledby="coSummaryTitle">
+        <h2 class="co-summary__title" id="coSummaryTitle">Summary<span class="co-summary__colon"> :</span></h2>
+        <div class="co-summary__items" id="summaryItems"></div>
+        <dl class="co-summary__totals">
+          <div><dt>Subtotal:</dt><dd data-co="subtotal"></dd></div>
+          <div><dt>Discount 5%</dt><dd data-co="discount"></dd></div>
+          <div data-co-row="coupon" hidden><dt data-co="couponLabel">Coupon</dt><dd data-co="coupon"></dd></div>
+          <div><dt>Shipping</dt><dd>Free</dd></div>
+          <div class="co-summary__total"><dt>Total payment<span class="co-summary__colon"> :</span></dt><dd data-co="total"></dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <div class="cart-empty" id="coEmpty" hidden>
+      <h2>Your cart is empty</h2>
+      <p>Add something to your cart before checking out.</p>
+      <a href="shop.html" class="btn btn--primary">Browse products</a>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="index.html" class="brand brand--footer" aria-label="GadgetBoX home">
+            <img src="assets/icons/logo-footer.svg" width="54" height="62" alt="">
+            <span class="brand__name">Gadget<span>BoX</span></span>
+          </a>
+          <p>Empowering Your Life with Cutting-Edge Electronics. Unleash the Power of Electronics with Us!</p>
+          <div class="footer__social">
+            <a href="#" aria-label="GitHub"><img src="assets/icons/github.svg" width="24" height="24" alt=""></a>
+            <a href="#" aria-label="Instagram"><img src="assets/icons/instagram.svg" width="24" height="24" alt=""></a>
+            <a href="#" aria-label="YouTube"><img src="assets/icons/youtube.svg" width="24" height="24" alt=""></a>
+          </div>
+        </div>
+
+        <div class="footer__cols">
+          <nav aria-label="Support">
+            <h4 class="footer__heading footer__heading--roboto">SUPPORT</h4>
+            <ul><li><a href="#">FAQ</a></li><li><a href="#">Terms of use</a></li><li><a href="#">Privacy Policy</a></li></ul>
+          </nav>
+          <nav aria-label="Company">
+            <h4 class="footer__heading">COMPANY</h4>
+            <ul><li><a href="#">About us</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Careers</a></li></ul>
+          </nav>
+          <nav aria-label="Shop">
+            <h4 class="footer__heading">SHOP</h4>
+            <ul><li><a href="account.html">My Account</a></li><li><a href="checkout.html">Checkout</a></li><li><a href="cart.html">Cart</a></li></ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; <span id="year">2026</span> GadgetBoX. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile: sticky order bar (Figma: Mobile/Order Bar) -->
+  <div class="checkout-bar co-order-bar" id="orderBar">
+    <p class="checkout-bar__total"><span>Total payment</span><strong data-co="total">BDT 0</strong></p>
+    <button type="submit" form="checkoutForm" class="btn btn--primary">Place order</button>
+  </div>
+
+  <nav class="tabbar" aria-label="Quick links">
+    <a href="index.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--home" aria-hidden="true"></span>Home</a>
+    <a href="shop.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--shop" aria-hidden="true"></span>Shop</a>
+    <a href="cart.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--cart" aria-hidden="true"></span>Cart</a>
+    <a href="account.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--account" aria-hidden="true"></span>Account</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/addresses.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
