@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lenovo Laptop — GadgetBoX</title>
+  <meta name="description" content="Lenovo Laptop with a 15.6-inch Full HD display, 16GB RAM and AMD Radeon 610M graphics. BDT 25,000 at GadgetBoX.">
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-product">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header site-header--shop">
+    <div class="nav container">
+      <a href="index.html" class="brand" aria-label="GadgetBoX home">
+        <img src="assets/icons/logo.svg" width="37" height="42" alt="">
+        <span class="brand__name">Gadget<span>BoX</span></span>
+      </a>
+
+      <nav class="nav__links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="shop.html" class="is-active">Shop</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <form class="search" role="search" id="searchForm" action="shop.html">
+        <img src="assets/icons/search.svg" width="24" height="24" alt="">
+        <label for="searchInput" class="visually-hidden">Search for products</label>
+        <input type="search" id="searchInput" name="q" placeholder="Search for products..." autocomplete="off">
+      </form>
+
+      <div class="nav__actions">
+        <a href="wishlist.html" class="nav-icon nav-icon--wishlist" aria-label="Wishlist">
+          <img src="assets/icons/nav-wishlist.svg" width="32" height="32" alt="">
+        </a>
+        <a href="cart.html" class="nav-icon nav-icon--cart cart-btn" aria-label="Cart, 0 items" id="cartBtn">
+          <img class="nav-icon__desk" src="assets/icons/nav-cart.svg" width="32" height="32" alt="">
+          <img class="nav-icon__mob" src="assets/icons/cart.svg" width="28" height="28" alt="">
+          <span class="cart-btn__count" id="cartCount">0</span>
+        </a>
+        <a href="account.html" class="nav-icon nav-icon--account" aria-label="My account">
+          <img src="assets/icons/nav-account.svg" width="32" height="32" alt="">
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="shop.html" class="is-active">Shop</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="mobile-menu__auth">
+        <a href="#" class="btn btn--dark">Sign Up</a>
+        <a href="#" class="btn btn--primary">Log In</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="pd container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li aria-current="page">Lenovo Laptop</li>
+      </ol>
+    </nav>
+
+    <!-- ============ PRODUCT SUMMARY ============ -->
+    <section class="pd__top">
+      <!-- Image slider.
+           To add photos: put each file in assets/images/ and add one
+           <img class="pd-slider__slide" ...> line below. Dots and the
+           counter update automatically. -->
+      <div class="pd-slider" id="pdSlider" aria-roledescription="carousel" aria-label="Product photos">
+        <div class="pd-slider__track">
+          <img class="pd-slider__slide is-active" src="assets/images/pd-lenovo-laptop.png" alt="Lenovo Laptop, dark grey lid, shown from the back at an angle">
+          <img class="pd-slider__slide" src="assets/images/pd-laptop-keyboard.webp" alt="Lenovo Laptop, open from the front with a black keyboard, on a dark desk">
+          <img class="pd-slider__slide" src="assets/images/pd-laptop-dual-wifi.webp" alt="Lenovo Laptop, open at an angle, with 2.4 GHz and 5 GHz dual-band WiFi and Bluetooth 4.2">
+        </div>
+
+        <button type="button" class="pd-slider__arrow pd-slider__arrow--prev" data-slide="-1" aria-label="Previous photo">
+          <img src="assets/icons/slider-arrow.svg" width="48" height="48" alt="">
+        </button>
+        <button type="button" class="pd-slider__arrow pd-slider__arrow--next" data-slide="1" aria-label="Next photo">
+          <img src="assets/icons/slider-arrow.svg" width="48" height="48" alt="">
+        </button>
+
+        <div class="pd-slider__nav">
+          <div class="pd-slider__dots" role="tablist" aria-label="Choose photo"></div>
+          <span class="pd-slider__count" aria-live="polite"><span data-current>1</span> / <span data-total>1</span></span>
+        </div>
+      </div>
+
+      <div class="pd-info" data-id="pd1" data-name="Lenovo Laptop" data-wish-item>
+        <h1 class="pd-info__title">Lenovo Laptop</h1>
+        <div class="pd-info__meta">
+          <span class="pd-info__rating"><img src="assets/icons/star.svg" width="18" height="18" alt=""><span class="visually-hidden">Rated </span>5.0</span>
+          <span class="pd-info__dot" aria-hidden="true"></span>
+          <a href="#pdTabs" class="pd-info__reviews" data-goto-reviews>20 Reviews</a>
+          <span class="pd-info__dot" aria-hidden="true"></span>
+          <span class="pd-badge">In stock</span>
+        </div>
+        <p class="pd-info__price">
+          <span class="pd-info__now"><span class="visually-hidden">Price </span>BDT 25,000</span>
+          <s class="pd-info__was"><span class="visually-hidden">Was </span>BDT 30,000</s>
+        </p>
+
+        <dl class="pd-info__attrs">
+          <div><dt>SKU :</dt><dd>HJ-3123IL</dd></div>
+          <div><dt>Category :</dt><dd>Computer, Laptop</dd></div>
+          <div><dt>Brand :</dt><dd>Lenovo</dd></div>
+        </dl>
+
+        <fieldset class="pd-colors">
+          <legend>Available Colors :</legend>
+          <div class="pd-colors__list">
+            <label class="pd-swatch" style="--swatch:#2b333d">
+              <input type="radio" name="color" value="Midnight Black" checked>
+              <span class="visually-hidden">Midnight Black</span>
+            </label>
+            <label class="pd-swatch" style="--swatch:#f5506d">
+              <input type="radio" name="color" value="Rose Pink">
+              <span class="visually-hidden">Rose Pink</span>
+            </label>
+            <label class="pd-swatch" style="--swatch:#057234">
+              <input type="radio" name="color" value="Forest Green">
+              <span class="visually-hidden">Forest Green</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="pd-info__actions">
+          <button type="button" class="pd-btn pd-btn--primary" data-add-cart data-buy-now>Buy Now</button>
+          <button type="button" class="pd-btn pd-btn--secondary" data-add-cart>Add to Cart</button>
+          <button type="button" class="wish-btn wish-btn--lg" aria-pressed="false" aria-label="Add Lenovo Laptop to wishlist"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DESCRIPTION / REVIEWS + SPECS ============ -->
+    <section class="pd__details" aria-label="Product information">
+      <div class="pd-tabs" id="pdTabs">
+        <div class="pd-tabs__list" role="tablist" aria-label="Product information">
+          <button type="button" role="tab" id="tab-desc" aria-controls="panel-desc" aria-selected="true">Description</button>
+          <button type="button" role="tab" id="tab-reviews" aria-controls="panel-reviews" aria-selected="false" tabindex="-1">Reviews</button>
+        </div>
+
+        <div class="pd-tabs__panel pd-desc pd-acc" role="tabpanel" id="panel-desc" aria-labelledby="tab-desc" tabindex="0">
+          <h2 class="pd-acc__head"><button type="button" aria-expanded="true" aria-controls="acc-desc">Description<img src="assets/icons/chevron-up.svg" width="24" height="24" alt=""></button></h2>
+          <div class="pd-acc__body" id="acc-desc">
+          <p>The Lenovo Laptop is a dependable everyday machine built for study, office work and entertainment. Its 15.6-inch Full HD (1920×1080) display gives you room for side-by-side documents, spreadsheets and video calls, and the slim, matte-finish chassis is easy to carry between home, class and the office. With 16GB of memory on board, you can keep dozens of browser tabs, a video call and your work apps open at the same time without the slowdowns that 8GB machines often run into.</p>
+          <p>Integrated AMD Radeon 610M graphics handle Full HD streaming, photo editing and light casual games smoothly, while the 720p webcam with built-in microphone is ready for online classes and meetings straight out of the box. Two 1.5W stereo speakers deliver clear dialogue for movies and calls. Note that 16GB is the most memory this model supports, so it ships fully upgraded: a laptop that works well today without needing extra parts later.</p>
+          <p>In the box: Lenovo Laptop, 65W USB-C charger, quick-start guide. Covered by a 1-year GadgetBoX warranty and our 30-day money-back guarantee.</p>
+          </div>
+        </div>
+
+        <div class="pd-tabs__panel pd-reviews pd-acc" role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" tabindex="0" hidden>
+          <h2 class="pd-acc__head"><button type="button" aria-expanded="true" aria-controls="acc-reviews">Reviews (20)<img src="assets/icons/chevron-up.svg" width="24" height="24" alt=""></button></h2>
+          <div class="pd-acc__body" id="acc-reviews">
+          <p class="pd-reviews__summary"><strong>5.0</strong> out of 5 · Showing 4 of 20 reviews</p>
+          <div class="pd-reviews__score">
+            <span class="pd-reviews__avg">5.0</span>
+            <span class="pd-reviews__score-meta"><span class="review__stars" role="img" aria-label="5 out of 5 stars"></span><span>Based on 20 reviews</span></span>
+          </div>
+          <ul class="pd-reviews__list" id="reviewsList">
+            <li class="review">
+              <div class="review__author">
+                <span class="review__avatar" aria-hidden="true">RH</span>
+                <div><p class="review__name">Rafiul Hasan</p><p class="review__meta">Verified purchase · Midnight Black</p></div>
+              </div>
+              <div class="review__body">
+                <div class="review__top"><span class="review__stars" role="img" aria-label="5 out of 5 stars"></span><time datetime="2026-10-28">October 28, 2026</time></div>
+                <p>Bought this for university and it handles everything I throw at it. Twenty-plus Chrome tabs, Zoom and Word open together with no lag. The screen is bright enough to use near a window, and battery gets me through a full day of classes.</p>
+              </div>
+            </li>
+            <li class="review">
+              <div class="review__author">
+                <span class="review__avatar" aria-hidden="true">NS</span>
+                <div><p class="review__name">Nusrat Sultana</p><p class="review__meta">Verified purchase · Rose Pink</p></div>
+              </div>
+              <div class="review__body">
+                <div class="review__top"><span class="review__stars" role="img" aria-label="5 out of 5 stars"></span><time datetime="2026-10-14">October 14, 2026</time></div>
+                <p>The pink colour looks even better in person, more muted and classy than the photos. Delivery to Chattogram took two days and it came well packed. Speakers are surprisingly loud for a laptop this thin.</p>
+              </div>
+            </li>
+            <li class="review">
+              <div class="review__author">
+                <span class="review__avatar" aria-hidden="true">TA</span>
+                <div><p class="review__name">Tanvir Ahmed</p><p class="review__meta">Verified purchase · Midnight Black</p></div>
+              </div>
+              <div class="review__body">
+                <div class="review__top"><span class="review__stars" role="img" aria-label="5 out of 5 stars"></span><time datetime="2026-09-30">September 30, 2026</time></div>
+                <p>Great value at this price. I use it for office work and some light photo editing in Lightroom and it hasn't slowed down once. The webcam is just okay in low light, but fine for daily meetings.</p>
+              </div>
+            </li>
+            <li class="review">
+              <div class="review__author">
+                <span class="review__avatar" aria-hidden="true">FK</span>
+                <div><p class="review__name">Farhana Karim</p><p class="review__meta">Verified purchase · Forest Green</p></div>
+              </div>
+              <div class="review__body">
+                <div class="review__top"><span class="review__stars" role="img" aria-label="5 out of 5 stars"></span><time datetime="2026-09-12">September 12, 2026</time></div>
+                <p>Got this for my father who mostly watches YouTube and video calls family abroad. Setup was easy and the large screen and clear speakers are exactly what he needed. Customer support answered my questions quickly too.</p>
+              </div>
+            </li>
+          </ul>
+          <button type="button" class="btn btn--outline pd-reviews__more" id="reviewsMore" aria-controls="reviewsList" aria-expanded="false">See All Reviews</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="pd-specs pd-acc" aria-labelledby="specsTitle">
+        <h2 class="pd-acc__head pd-acc__head--specs" id="specsTitle"><button type="button" aria-expanded="true" aria-controls="acc-specs">Specifications<img src="assets/icons/chevron-up.svg" width="24" height="24" alt=""></button></h2>
+        <dl class="pd-acc__body" id="acc-specs">
+          <div><dt>Processor :</dt><dd>AMD Ryzen 5 7520U</dd></div>
+          <div><dt>Display Size :</dt><dd>15.6 Inch</dd></div>
+          <div><dt>Display Resolution :</dt><dd>FHD (1920×1080)</dd></div>
+          <div><dt>RAM :</dt><dd>16GB</dd></div>
+          <div><dt>Max RAM Capacity :</dt><dd>16GB</dd></div>
+          <div><dt>Storage :</dt><dd>512GB NVMe SSD</dd></div>
+          <div><dt>Graphics Model :</dt><dd>AMD Radeon 610M Graphics</dd></div>
+          <div><dt>WebCam :</dt><dd>720p Webcam</dd></div>
+          <div><dt>Speaker :</dt><dd>1.5W x2 Stereo</dd></div>
+          <div><dt>Battery :</dt><dd>Up to 9 hours</dd></div>
+          <div><dt>Ports :</dt><dd>USB-C, 2× USB-A, HDMI</dd></div>
+          <div><dt>Weight :</dt><dd>1.6 kg</dd></div>
+          <div><dt>Operating System :</dt><dd>Windows 11 Home</dd></div>
+          <div><dt>Warranty :</dt><dd>1 Year</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- ============ RELATED PRODUCTS ============ -->
+    <section class="pd__related" aria-labelledby="relatedTitle">
+      <div class="section-head">
+        <h2 id="relatedTitle" class="h2">Related Product<span class="pd-plural">s</span></h2>
+        <div class="arrows">
+          <button class="arrow-btn" data-scroll="#relatedTrack" data-dir="-1" aria-label="Previous products"><svg class="arrow-btn__icon" width="60" height="60" viewBox="0 0 60 60" fill="none" aria-hidden="true" focusable="false"><path class="arrow-btn__ring" d="M30 55C16.1929 55 5 43.8071 5 30C5 16.1929 16.1929 5 30 5C43.8071 5 55 16.1929 55 30C55 43.8071 43.8071 55 30 55Z"/><path d="M30 40L20 30L30 20"/><path d="M40 30H20"/></svg></button>
+          <button class="arrow-btn" data-scroll="#relatedTrack" data-dir="1" aria-label="Next products"><svg class="arrow-btn__icon" width="60" height="60" viewBox="0 0 60 60" fill="none" aria-hidden="true" focusable="false"><path class="arrow-btn__ring" d="M30 55C43.8071 55 55 43.8071 55 30C55 16.1929 43.8071 5 30 5C16.1929 5 5 16.1929 5 30C5 43.8071 16.1929 55 30 55Z"/><path d="M30 40L40 30L30 20"/><path d="M20 30H40"/></svg></button>
+        </div>
+      </div>
+
+      <div class="related-track shop-grid" id="relatedTrack">
+        <article class="product-card" data-id="p1" data-name="Gaming Laptop">
+          <div class="product-card__media">
+            <img src="assets/images/p-gaming-laptop.png" alt="Gaming laptop on a wooden desk" loading="lazy">
+            <div class="product-card__badges"><span class="pill pill--in">In stock</span><span class="pill pill--blue">20% Off</span></div>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__title">Gaming Laptop</h3>
+            <div class="rating"><span class="stars" aria-hidden="true"><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""></span><span class="rating__value"><span class="visually-hidden">Rated </span>4.9</span></div>
+            <p class="price"><s><span class="visually-hidden">Was </span>BDT 120,000</s> <span class="price__now"><span class="visually-hidden">Now </span>BDT 96,000</span></p>
+            <div class="product-card__actions">
+              <a href="product.html" class="btn btn--details">View Details</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-id="p2" data-name="Bluetooth Mouse">
+          <div class="product-card__media">
+            <img src="assets/images/p-mouse.png" alt="Two white and yellow Bluetooth mice" loading="lazy">
+            <div class="product-card__badges"><span class="pill pill--in">In stock</span><span class="pill pill--indigo">30% Off</span></div>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__title">Bluetooth Mouse</h3>
+            <div class="rating"><span class="stars" aria-hidden="true"><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""></span><span class="rating__value"><span class="visually-hidden">Rated </span>4.2</span></div>
+            <p class="price"><s><span class="visually-hidden">Was </span>BDT 5,000</s> <span class="price__now"><span class="visually-hidden">Now </span>BDT 3,500</span></p>
+            <div class="product-card__actions">
+              <a href="product.html" class="btn btn--details">View Details</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-id="p3" data-name="Mechanical Keyboard">
+          <div class="product-card__media">
+            <img src="assets/images/p-keyboard.png" alt="Mechanical keyboard with orange and white keycaps" loading="lazy">
+            <div class="product-card__badges"><span class="pill pill--low">Low stock</span><span class="pill pill--blue">20% Off</span></div>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__title">Mechanical Keyboard</h3>
+            <div class="rating"><span class="stars" aria-hidden="true"><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""></span><span class="rating__value"><span class="visually-hidden">Rated </span>4.6</span></div>
+            <p class="price"><s><span class="visually-hidden">Was </span>BDT 8,000</s> <span class="price__now"><span class="visually-hidden">Now </span>BDT 6,400</span></p>
+            <div class="product-card__actions">
+              <a href="product.html" class="btn btn--details">View Details</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-id="p4" data-name="Wireless Headphones">
+          <div class="product-card__media">
+            <img src="assets/images/p-headphones.png" alt="Black over-ear wireless headphones" loading="lazy">
+            <div class="product-card__badges"><span class="pill pill--in">In stock</span><span class="pill pill--blue">20% Off</span></div>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__title">Wireless Headphones</h3>
+            <div class="rating"><span class="stars" aria-hidden="true"><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""></span><span class="rating__value"><span class="visually-hidden">Rated </span>4.7</span></div>
+            <p class="price"><s><span class="visually-hidden">Was </span>BDT 12,000</s> <span class="price__now"><span class="visually-hidden">Now </span>BDT 9,600</span></p>
+            <div class="product-card__actions">
+              <a href="product.html" class="btn btn--details">View Details</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-id="p7" data-name="HP Laptop">
+          <div class="product-card__media">
+            <img src="assets/images/p-slim-laptop.png" alt="Slim dark laptop with copper trim" loading="lazy">
+            <div class="product-card__badges"><span class="pill pill--in">In stock</span><span class="pill pill--indigo">30% Off</span></div>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__title">HP Laptop</h3>
+            <div class="rating"><span class="stars" aria-hidden="true"><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""></span><span class="rating__value"><span class="visually-hidden">Rated </span>5.0</span></div>
+            <p class="price"><s><span class="visually-hidden">Was </span>BDT 30,000</s> <span class="price__now"><span class="visually-hidden">Now </span>BDT 25,000</span></p>
+            <div class="product-card__actions">
+              <a href="product.html" class="btn btn--details">View Details</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-id="p6" data-name="Samsung Tab">
+          <div class="product-card__media">
+            <img src="assets/images/p-tablet.png" alt="Tablet attached to a keyboard cover" loading="lazy">
+            <div class="product-card__badges"><span class="pill pill--low">Low stock</span><span class="pill pill--blue">20% Off</span></div>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__title">Samsung Tab</h3>
+            <div class="rating"><span class="stars" aria-hidden="true"><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""><img src="assets/icons/star.svg" alt=""></span><span class="rating__value"><span class="visually-hidden">Rated </span>5.0</span></div>
+            <p class="price"><s><span class="visually-hidden">Was </span>BDT 30,000</s> <span class="price__now"><span class="visually-hidden">Now </span>BDT 25,000</span></p>
+            <div class="product-card__actions">
+              <a href="product.html" class="btn btn--details">View Details</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="index.html" class="brand brand--footer" aria-label="GadgetBoX home">
+            <img src="assets/icons/logo-footer.svg" width="54" height="62" alt="">
+            <span class="brand__name">Gadget<span>BoX</span></span>
+          </a>
+          <p>Empowering Your Life with Cutting-Edge Electronics. Unleash the Power of Electronics with Us!</p>
+          <div class="footer__social">
+            <a href="#" aria-label="GitHub"><img src="assets/icons/github.svg" width="24" height="24" alt=""></a>
+            <a href="#" aria-label="Instagram"><img src="assets/icons/instagram.svg" width="24" height="24" alt=""></a>
+            <a href="#" aria-label="YouTube"><img src="assets/icons/youtube.svg" width="24" height="24" alt=""></a>
+          </div>
+        </div>
+
+        <div class="footer__cols">
+          <nav aria-label="Support">
+            <h4 class="footer__heading footer__heading--roboto">SUPPORT</h4>
+            <ul><li><a href="#">FAQ</a></li><li><a href="#">Terms of use</a></li><li><a href="#">Privacy Policy</a></li></ul>
+          </nav>
+          <nav aria-label="Company">
+            <h4 class="footer__heading">COMPANY</h4>
+            <ul><li><a href="#">About us</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Careers</a></li></ul>
+          </nav>
+          <nav aria-label="Shop">
+            <h4 class="footer__heading">SHOP</h4>
+            <ul><li><a href="account.html">My Account</a></li><li><a href="checkout.html">Checkout</a></li><li><a href="cart.html">Cart</a></li></ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; <span id="year">2026</span> GadgetBoX. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Quick links">
+    <a href="index.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--home" aria-hidden="true"></span>Home</a>
+    <a href="shop.html" class="tabbar__item is-active"><span class="tabbar__icon tabbar__icon--shop" aria-hidden="true"></span>Shop</a>
+    <a href="cart.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--cart" aria-hidden="true"></span>Cart</a>
+    <a href="account.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--account" aria-hidden="true"></span>Account</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/product.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
