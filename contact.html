@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — GadgetBoX</title>
+  <meta name="description" content="Get in touch with GadgetBoX: call, email or send us a message about orders, products and returns.">
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-contact">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header site-header--shop">
+    <div class="nav container">
+      <a href="index.html" class="brand" aria-label="GadgetBoX home">
+        <img src="assets/icons/logo.svg" width="37" height="42" alt="">
+        <span class="brand__name">Gadget<span>BoX</span></span>
+      </a>
+
+      <nav class="nav__links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html" class="is-active" aria-current="page">Contact</a>
+      </nav>
+
+      <form class="search" role="search" id="searchForm" action="shop.html">
+        <img src="assets/icons/search.svg" width="24" height="24" alt="">
+        <label for="searchInput" class="visually-hidden">Search for products</label>
+        <input type="search" id="searchInput" name="q" placeholder="Search for products..." autocomplete="off">
+      </form>
+
+      <div class="nav__actions">
+        <a href="wishlist.html" class="nav-icon nav-icon--wishlist" aria-label="Wishlist">
+          <img src="assets/icons/nav-wishlist.svg" width="32" height="32" alt="">
+        </a>
+        <a href="cart.html" class="nav-icon nav-icon--cart cart-btn" aria-label="Cart, 0 items" id="cartBtn" aria-current="page">
+          <img class="nav-icon__desk" src="assets/icons/nav-cart.svg" width="32" height="32" alt="">
+          <img class="nav-icon__mob" src="assets/icons/cart.svg" width="28" height="28" alt="">
+          <span class="cart-btn__count" id="cartCount">0</span>
+        </a>
+        <a href="account.html" class="nav-icon nav-icon--account" aria-label="My account">
+          <img src="assets/icons/nav-account.svg" width="32" height="32" alt="">
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="contact.html" class="is-active" aria-current="page">Contact</a>
+      </nav>
+      <div class="mobile-menu__auth">
+        <a href="#" class="btn btn--dark">Sign Up</a>
+        <a href="#" class="btn btn--primary">Log In</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="ct container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li aria-current="page">Contact</li>
+      </ol>
+    </nav>
+
+    <header class="ct__head">
+      <h1 class="ct__title">Contact Us</h1>
+      <p class="ct__lead">Questions about an order, a product or a return? Send us a message and our team will get back to you within one working day.</p>
+    </header>
+
+    <div class="ct__layout">
+      <!-- ============ CONTACT DETAILS ============ -->
+      <section class="ct-info" aria-labelledby="ctInfoTitle">
+        <h2 class="ct-card__title" id="ctInfoTitle">Get in touch</h2>
+        <ul class="ct-info__list">
+          <li class="ct-info__item">
+            <span class="ct-info__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            </span>
+            <div><h3>Visit us</h3><p>House 12, Road 5, Dhanmondi<br>Dhaka 1205, Bangladesh</p></div>
+          </li>
+          <li class="ct-info__item">
+            <span class="ct-info__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+            </span>
+            <div><h3>Call us</h3><p><a href="tel:+8801700000000">+880 1700-000000</a></p></div>
+          </li>
+          <li class="ct-info__item">
+            <span class="ct-info__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>
+            </span>
+            <div><h3>Email us</h3><p><a href="mailto:support@gadgetbox.example">support@gadgetbox.example</a></p></div>
+          </li>
+          <li class="ct-info__item">
+            <span class="ct-info__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <div><h3>Opening hours</h3><p>Saturday – Thursday: 10am – 8pm<br>Friday: Closed</p></div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ============ MESSAGE FORM (front-end only) ============ -->
+      <section class="ct-form-card" aria-labelledby="ctFormTitle">
+        <h2 class="ct-card__title" id="ctFormTitle">Send us a message</h2>
+        <form class="ct-form" id="contactForm" novalidate>
+          <div class="ct-form__row">
+            <div class="ct-field">
+              <label for="ctName">Full name</label>
+              <input type="text" id="ctName" name="name" autocomplete="name" placeholder="Your name" required aria-describedby="ctNameErr">
+              <p class="ct-field__error" id="ctNameErr"></p>
+            </div>
+            <div class="ct-field">
+              <label for="ctEmail">Email</label>
+              <input type="email" id="ctEmail" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="ctEmailErr">
+              <p class="ct-field__error" id="ctEmailErr"></p>
+            </div>
+          </div>
+          <div class="ct-field">
+            <label for="ctTopic">Topic</label>
+            <select id="ctTopic" name="topic">
+              <option>Order help</option>
+              <option>Product question</option>
+              <option>Returns &amp; refunds</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="ct-field">
+            <label for="ctMessage">Message</label>
+            <textarea id="ctMessage" name="message" rows="6" placeholder="How can we help?" required aria-describedby="ctMessageErr"></textarea>
+            <p class="ct-field__error" id="ctMessageErr"></p>
+          </div>
+          <button type="submit" class="btn btn--primary ct-form__submit">Send message</button>
+        </form>
+
+        <div class="ct-sent" id="contactSent" hidden tabindex="-1">
+          <h3>Thanks, your message is on its way!</h3>
+          <p>We'll reply to <strong id="ctSentEmail"></strong> within one working day.</p>
+          <button type="button" class="btn btn--outline btn--sm" id="ctAgain">Send another message</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="index.html" class="brand brand--footer" aria-label="GadgetBoX home">
+            <img src="assets/icons/logo-footer.svg" width="54" height="62" alt="">
+            <span class="brand__name">Gadget<span>BoX</span></span>
+          </a>
+          <p>Empowering Your Life with Cutting-Edge Electronics. Unleash the Power of Electronics with Us!</p>
+          <div class="footer__social">
+            <a href="#" aria-label="GitHub"><img src="assets/icons/github.svg" width="24" height="24" alt=""></a>
+            <a href="#" aria-label="Instagram"><img src="assets/icons/instagram.svg" width="24" height="24" alt=""></a>
+            <a href="#" aria-label="YouTube"><img src="assets/icons/youtube.svg" width="24" height="24" alt=""></a>
+          </div>
+        </div>
+
+        <div class="footer__cols">
+          <nav aria-label="Support">
+            <h4 class="footer__heading footer__heading--roboto">SUPPORT</h4>
+            <ul><li><a href="#">FAQ</a></li><li><a href="#">Terms of use</a></li><li><a href="#">Privacy Policy</a></li></ul>
+          </nav>
+          <nav aria-label="Company">
+            <h4 class="footer__heading">COMPANY</h4>
+            <ul><li><a href="#">About us</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Careers</a></li></ul>
+          </nav>
+          <nav aria-label="Shop">
+            <h4 class="footer__heading">SHOP</h4>
+            <ul><li><a href="account.html">My Account</a></li><li><a href="checkout.html">Checkout</a></li><li><a href="cart.html">Cart</a></li></ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; <span id="year">2026</span> GadgetBoX. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Quick links">
+    <a href="index.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--home" aria-hidden="true"></span>Home</a>
+    <a href="shop.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--shop" aria-hidden="true"></span>Shop</a>
+    <a href="cart.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--cart" aria-hidden="true"></span>Cart</a>
+    <a href="account.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--account" aria-hidden="true"></span>Account</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/contact.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
