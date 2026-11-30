@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — GadgetBoX</title>
+  <meta name="description" content="Review the items in your GadgetBoX cart, apply a coupon and proceed to checkout.">
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-cart">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header site-header--shop">
+    <div class="nav container">
+      <a href="index.html" class="brand" aria-label="GadgetBoX home">
+        <img src="assets/icons/logo.svg" width="37" height="42" alt="">
+        <span class="brand__name">Gadget<span>BoX</span></span>
+      </a>
+
+      <nav class="nav__links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <form class="search" role="search" id="searchForm" action="shop.html">
+        <img src="assets/icons/search.svg" width="24" height="24" alt="">
+        <label for="searchInput" class="visually-hidden">Search for products</label>
+        <input type="search" id="searchInput" name="q" placeholder="Search for products..." autocomplete="off">
+      </form>
+
+      <div class="nav__actions">
+        <a href="wishlist.html" class="nav-icon nav-icon--wishlist" aria-label="Wishlist">
+          <img src="assets/icons/nav-wishlist.svg" width="32" height="32" alt="">
+        </a>
+        <a href="cart.html" class="nav-icon nav-icon--cart cart-btn" aria-label="Cart, 0 items" id="cartBtn" aria-current="page">
+          <img class="nav-icon__desk" src="assets/icons/nav-cart.svg" width="32" height="32" alt="">
+          <img class="nav-icon__mob" src="assets/icons/cart.svg" width="28" height="28" alt="">
+          <span class="cart-btn__count" id="cartCount">0</span>
+        </a>
+        <a href="account.html" class="nav-icon nav-icon--account" aria-label="My account">
+          <img src="assets/icons/nav-account.svg" width="32" height="32" alt="">
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="mobile-menu__auth">
+        <a href="#" class="btn btn--dark">Sign Up</a>
+        <a href="#" class="btn btn--primary">Log In</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="cart container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li aria-current="page">Cart</li>
+      </ol>
+    </nav>
+
+    <h1 class="visually-hidden">Your cart</h1>
+
+    <div class="cart__layout" id="cartLayout">
+      <!-- Items are rendered by js/cart.js from the saved cart -->
+      <section class="cart__items" aria-label="Items in your cart">
+        <ul class="cart-list" id="cartList"></ul>
+      </section>
+
+      <aside class="cart__aside" aria-label="Order summary">
+        <section class="cart-card cart-coupon" aria-labelledby="couponTitle">
+          <h2 class="cart-card__title" id="couponTitle">Have a coupon?</h2>
+          <form class="cart-coupon__form" id="couponForm" novalidate>
+            <label for="couponInput">Enter coupon code</label>
+            <div class="cart-coupon__row">
+              <input type="text" id="couponInput" placeholder="Enter code here" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="couponMsg">
+              <button type="submit" class="cart-coupon__apply">Apply</button>
+            </div>
+            <p class="cart-coupon__msg" id="couponMsg" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="cart-card cart-summary" aria-labelledby="summaryTitle">
+          <h2 class="cart-card__title" id="summaryTitle">Cart summary</h2>
+          <dl class="cart-summary__rows">
+            <div><dt>Subtotal:</dt><dd data-sum="subtotal">BDT 0</dd></div>
+            <div><dt>Discount 5%</dt><dd data-sum="discount">- BDT 0</dd></div>
+            <div data-sum-row="coupon" hidden><dt data-sum="couponLabel">Coupon</dt><dd data-sum="coupon">- BDT 0</dd></div>
+            <div><dt>Shipping</dt><dd>Free</dd></div>
+            <div class="cart-summary__total"><dt>Total price</dt><dd data-sum="total">BDT 0</dd></div>
+          </dl>
+          <a href="checkout.html" class="btn btn--primary cart-summary__checkout">Proceed to checkout</a>
+        </section>
+      </aside>
+    </div>
+
+    <div class="cart-empty" id="cartEmpty" hidden>
+      <h2>Your cart is empty</h2>
+      <p>Looks like you haven't added anything yet. Browse the shop to find something you'll love.</p>
+      <a href="shop.html" class="btn btn--primary">Browse products</a>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="index.html" class="brand brand--footer" aria-label="GadgetBoX home">
+            <img src="assets/icons/logo-footer.svg" width="54" height="62" alt="">
+            <span class="brand__name">Gadget<span>BoX</span></span>
+          </a>
+          <p>Empowering Your Life with Cutting-Edge Electronics. Unleash the Power of Electronics with Us!</p>
+          <div class="footer__social">
+            <a href="#" aria-label="GitHub"><img src="assets/icons/github.svg" width="24" height="24" alt=""></a>
+            <a href="#" aria-label="Instagram"><img src="assets/icons/instagram.svg" width="24" height="24" alt=""></a>
+            <a href="#" aria-label="YouTube"><img src="assets/icons/youtube.svg" width="24" height="24" alt=""></a>
+          </div>
+        </div>
+
+        <div class="footer__cols">
+          <nav aria-label="Support">
+            <h4 class="footer__heading footer__heading--roboto">SUPPORT</h4>
+            <ul><li><a href="#">FAQ</a></li><li><a href="#">Terms of use</a></li><li><a href="#">Privacy Policy</a></li></ul>
+          </nav>
+          <nav aria-label="Company">
+            <h4 class="footer__heading">COMPANY</h4>
+            <ul><li><a href="#">About us</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Careers</a></li></ul>
+          </nav>
+          <nav aria-label="Shop">
+            <h4 class="footer__heading">SHOP</h4>
+            <ul><li><a href="account.html">My Account</a></li><li><a href="checkout.html">Checkout</a></li><li><a href="cart.html">Cart</a></li></ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; <span id="year">2026</span> GadgetBoX. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile: sticky checkout bar (Figma: Cart Mobile › Checkout bar). Replaces the tab bar while the cart has items. -->
+  <div class="checkout-bar" id="checkoutBar">
+    <p class="checkout-bar__total"><span>Total price</span><strong data-sum="total">BDT 0</strong></p>
+    <a href="checkout.html" class="btn btn--primary">Proceed to checkout</a>
+  </div>
+
+  <nav class="tabbar" aria-label="Quick links">
+    <a href="index.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--home" aria-hidden="true"></span>Home</a>
+    <a href="shop.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--shop" aria-hidden="true"></span>Shop</a>
+    <a href="cart.html" class="tabbar__item is-active" aria-current="page"><span class="tabbar__icon tabbar__icon--cart" aria-hidden="true"></span>Cart</a>
+    <a href="account.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--account" aria-hidden="true"></span>Account</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
