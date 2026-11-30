@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account — GadgetBoX</title>
+  <meta name="description" content="Manage your GadgetBoX profile.">
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-account">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header site-header--shop">
+    <div class="nav container">
+      <a href="index.html" class="brand" aria-label="GadgetBoX home">
+        <img src="assets/icons/logo.svg" width="37" height="42" alt="">
+        <span class="brand__name">Gadget<span>BoX</span></span>
+      </a>
+
+      <nav class="nav__links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <form class="search" role="search" id="searchForm" action="shop.html">
+        <img src="assets/icons/search.svg" width="24" height="24" alt="">
+        <label for="searchInput" class="visually-hidden">Search for products</label>
+        <input type="search" id="searchInput" name="q" placeholder="Search for products..." autocomplete="off">
+      </form>
+
+      <div class="nav__actions">
+        <a href="wishlist.html" class="nav-icon nav-icon--wishlist" aria-label="Wishlist">
+          <img src="assets/icons/nav-wishlist.svg" width="32" height="32" alt="">
+        </a>
+        <a href="cart.html" class="nav-icon nav-icon--cart cart-btn" aria-label="Cart, 0 items" id="cartBtn">
+          <img class="nav-icon__desk" src="assets/icons/nav-cart.svg" width="32" height="32" alt="">
+          <img class="nav-icon__mob" src="assets/icons/cart.svg" width="28" height="28" alt="">
+          <span class="cart-btn__count" id="cartCount">0</span>
+        </a>
+        <a href="account.html" class="nav-icon nav-icon--account" aria-label="My account" aria-current="page">
+          <img src="assets/icons/nav-account.svg" width="32" height="32" alt="">
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="mobile-menu__auth">
+        <a href="#" class="btn btn--dark">Sign Up</a>
+        <a href="#" class="btn btn--primary">Log In</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="acc container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li aria-current="page" id="accCrumb">Profile</li>
+      </ol>
+    </nav>
+
+    <div class="acc__layout" id="accLayout" data-view="profile">
+      <!-- ============ ACCOUNT MENU ============ -->
+      <div class="acc-menu-wrap">
+        <h1 class="acc-menu__heading" id="accHeading">My Account</h1>
+        <nav class="acc-menu" aria-labelledby="accHeading">
+          <a href="#profile" class="acc-menu__item" data-section="profile">
+            <span class="acc-menu__icon acc-menu__icon--wrapped">
+              <img class="i-off" src="assets/icons/acc-user.svg" width="36" height="36" alt="">
+              <img class="i-on" src="assets/icons/acc-user-active.svg" width="36" height="36" alt="">
+            </span>
+            My Account
+          </a>
+          <a href="#orders" class="acc-menu__item" data-section="orders">
+            <span class="acc-menu__icon acc-menu__icon--fill">
+              <img class="i-off" src="assets/icons/acc-orders.svg" width="18" height="15" alt="">
+              <img class="i-on" src="assets/icons/acc-orders-active.svg" width="18" height="15" alt="">
+            </span>
+            My Orders
+          </a>
+          <a href="#addresses" class="acc-menu__item" data-section="addresses">
+            <span class="acc-menu__icon acc-menu__icon--fill acc-menu__icon--noborder">
+              <img class="i-off" src="assets/icons/acc-location.svg" width="16" height="18" alt="">
+              <img class="i-on" src="assets/icons/acc-location-active.svg" width="16" height="18" alt="">
+            </span>
+            Shipping Address
+          </a>
+          <a href="#reviews" class="acc-menu__item" data-section="reviews">
+            <span class="acc-menu__icon acc-menu__icon--fill">
+              <img class="acc-menu__star i-off" src="assets/icons/acc-star.svg" width="24" height="24" alt="">
+              <img class="acc-menu__star i-on" src="assets/icons/acc-star-active.svg" width="24" height="24" alt="">
+            </span>
+            Reviews
+          </a>
+          <a href="index.html" class="acc-menu__item acc-menu__item--logout" id="logOut">
+            <span class="acc-menu__icon"><img src="assets/icons/acc-logout.svg" width="16" height="17" alt=""></span>
+            Log Out
+          </a>
+        </nav>
+      </div>
+
+      <!-- ============ CONTENT ============ -->
+      <div class="acc-content">
+        <a href="account.html" class="co-back-link acc-back" id="accBack"><img src="assets/icons/chevron-left.svg" width="20" height="20" alt="">Back</a>
+
+        <!-- Profile (Figma: My account) -->
+        <section class="acc-panel" id="panel-profile" aria-labelledby="profileTitle">
+          <h2 class="visually-hidden" id="profileTitle">Profile</h2>
+          <form class="acc-form" id="profileForm" novalidate>
+            <div class="acc-avatar-row">
+              <div class="acc-avatar-row__main">
+                <span class="acc-avatar" id="accAvatar" aria-hidden="true">MR</span>
+                <div class="acc-avatar-row__text">
+                  <p class="acc-avatar-row__title">Add your profile picture</p>
+                  <p class="acc-avatar-row__body">You can add or remove your profile picture as you like.</p>
+                </div>
+              </div>
+              <div class="acc-avatar-row__actions">
+                <button type="button" class="acc-upload">Upload</button>
+                <button type="button" class="acc-remove">Remove</button>
+              </div>
+            </div>
+
+            <div class="acc-fields">
+              <div class="acc-field">
+                <label for="accName">User Name</label>
+                <input type="text" id="accName" name="name" placeholder="Enter your user name" autocomplete="name" maxlength="60" required>
+              </div>
+              <div class="acc-field">
+                <label for="accEmail">Email</label>
+                <input type="email" id="accEmail" name="email" placeholder="Enter your email" autocomplete="email" maxlength="100" required>
+              </div>
+              <div class="acc-field">
+                <label for="accPassword">Password</label>
+                <div class="acc-field__password">
+                  <input type="password" id="accPassword" name="password" placeholder="•••••••••" autocomplete="new-password" maxlength="64" aria-describedby="accPassHint">
+                  <button type="button" class="acc-eye" id="accEye" aria-label="Show password" aria-pressed="false"><img src="assets/icons/eye.svg" width="20" height="20" alt=""></button>
+                </div>
+                <p class="acc-field__hint" id="accPassHint">Leave empty to keep your current password.</p>
+              </div>
+            </div>
+
+            <p class="acc-status" id="accStatus" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn btn--primary acc-save">Save Changes</button>
+          </form>
+        </section>
+
+        <!-- My Orders (Figma: My orders / My Orders Mobile) -->
+        <section class="acc-panel acc-orders" id="panel-orders" aria-labelledby="ordersTitle" hidden>
+          <h2 class="acc-orders__title" id="ordersTitle" tabindex="-1">My Orders</h2>
+          <div class="acc-orders__tabs" role="tablist" aria-label="Filter orders">
+            <button type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="pending" tabindex="-1">Pending</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="delivered" tabindex="-1">Delivered</button>
+          </div>
+          <div class="acc-orders__list" id="ordersList" role="tabpanel" aria-label="Orders"></div>
+        </section>
+
+        <!-- Shipping Address (Figma: Shipping address / Shipping Address Mobile) -->
+        <section class="acc-panel acc-addr" id="panel-addresses" aria-labelledby="addrTitle" hidden>
+          <h2 class="acc-orders__title" id="addrTitle" tabindex="-1">Shipping Address</h2>
+
+          <fieldset class="addr-cards">
+            <legend class="visually-hidden">Default delivery address</legend>
+            <div class="addr-cards__list" id="addrCards"></div>
+            <button type="button" class="addr-add" id="addrAdd" aria-pressed="false">
+              <img src="assets/icons/plus.svg" width="24" height="24" alt="">Add New
+            </button>
+          </fieldset>
+
+          <form class="addr-form" id="addrForm" novalidate aria-labelledby="addrFormTitle">
+            <h3 class="visually-hidden" id="addrFormTitle">Edit address</h3>
+            <div class="addr-field">
+              <label for="addrTitleInput">Address Title</label>
+              <input type="text" id="addrTitleInput" name="title" placeholder="e.g. Home, Office" maxlength="40" autocomplete="off">
+            </div>
+            <div class="addr-form__row">
+              <div class="addr-field addr-field--country">
+                <label for="addrCountry">Country</label>
+                <select id="addrCountry" name="country" autocomplete="country-name"></select>
+              </div>
+              <div class="addr-field">
+                <label for="addrCity">City</label>
+                <input type="text" id="addrCity" name="city" placeholder="Enter city name" maxlength="60" autocomplete="address-level2" required>
+              </div>
+              <div class="addr-field">
+                <label for="addrPostal">Postal code</label>
+                <input type="text" id="addrPostal" name="postal" placeholder="e.g. 1205" maxlength="10" inputmode="numeric" autocomplete="postal-code">
+              </div>
+            </div>
+            <div class="addr-field">
+              <label for="addrStreet">Address</label>
+              <textarea id="addrStreet" name="street" placeholder="Street, Building, Apt" maxlength="160" autocomplete="street-address" required></textarea>
+            </div>
+            <p class="acc-status addr-status" id="addrStatus" role="status" aria-live="polite"></p>
+            <div class="addr-form__actions">
+              <button type="submit" class="co-btn co-btn--place addr-save">Save Changes</button>
+              <button type="button" class="addr-delete" id="addrDelete">Delete address</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Reviews (Figma: Reviews / Reviews Mobile) -->
+        <section class="acc-panel acc-rev" id="panel-reviews" aria-labelledby="revTitle" hidden>
+          <h2 class="acc-orders__title" id="revTitle" tabindex="-1">Reviews</h2>
+          <div class="acc-orders__tabs acc-rev__tabs" role="tablist" aria-label="Reviews">
+            <button type="button" role="tab" aria-selected="true" data-rtab="mine">My Reviews</button>
+            <button type="button" role="tab" aria-selected="false" data-rtab="pending" tabindex="-1">Pending Reviews</button>
+          </div>
+          <p class="acc-status rev-status" id="revStatus" role="status" aria-live="polite"></p>
+          <div class="rev-head" aria-hidden="true"><span>Product</span><span>Review &amp; Rating</span></div>
+          <ul class="rev-list" id="revList" role="tabpanel" aria-label="Reviews"></ul>
+        </section>
+
+        <!-- Fallback panel for sections that don't exist yet -->
+        <section class="acc-panel acc-soon" id="panel-soon" aria-labelledby="soonTitle" hidden>
+          <h2 class="acc-soon__title" id="soonTitle">My Orders</h2>
+          <p class="acc-soon__text">This section is coming soon.</p>
+          <a href="#profile" class="btn btn--outline">Go to My Account</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="index.html" class="brand brand--footer" aria-label="GadgetBoX home">
+            <img src="assets/icons/logo-footer.svg" width="54" height="62" alt="">
+            <span class="brand__name">Gadget<span>BoX</span></span>
+          </a>
+          <p>Empowering Your Life with Cutting-Edge Electronics. Unleash the Power of Electronics with Us!</p>
+          <div class="footer__social">
+            <a href="#" aria-label="GitHub"><img src="assets/icons/github.svg" width="24" height="24" alt=""></a>
+            <a href="#" aria-label="Instagram"><img src="assets/icons/instagram.svg" width="24" height="24" alt=""></a>
+            <a href="#" aria-label="YouTube"><img src="assets/icons/youtube.svg" width="24" height="24" alt=""></a>
+          </div>
+        </div>
+
+        <div class="footer__cols">
+          <nav aria-label="Support">
+            <h4 class="footer__heading footer__heading--roboto">SUPPORT</h4>
+            <ul><li><a href="#">FAQ</a></li><li><a href="#">Terms of use</a></li><li><a href="#">Privacy Policy</a></li></ul>
+          </nav>
+          <nav aria-label="Company">
+            <h4 class="footer__heading">COMPANY</h4>
+            <ul><li><a href="#">About us</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Careers</a></li></ul>
+          </nav>
+          <nav aria-label="Shop">
+            <h4 class="footer__heading">SHOP</h4>
+            <ul><li><a href="account.html">My Account</a></li><li><a href="checkout.html">Checkout</a></li><li><a href="cart.html">Cart</a></li></ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; <span id="year">2026</span> GadgetBoX. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Quick links">
+    <a href="index.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--home" aria-hidden="true"></span>Home</a>
+    <a href="shop.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--shop" aria-hidden="true"></span>Shop</a>
+    <a href="cart.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--cart" aria-hidden="true"></span>Cart</a>
+    <a href="account.html" class="tabbar__item is-active" aria-current="page"><span class="tabbar__icon tabbar__icon--account" aria-hidden="true"></span>Account</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/addresses.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
