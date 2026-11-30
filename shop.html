@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — GadgetBoX</title>
+  <meta name="description" content="Shop laptops, tablets, phones, headphones and accessories at GadgetBoX. Filter by category, brand, rating, color and price.">
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-shop">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER (Shop variant: icon actions) ============ -->
+  <header class="site-header site-header--shop">
+    <div class="nav container">
+      <a href="index.html" class="brand" aria-label="GadgetBoX home">
+        <img src="assets/icons/logo.svg" width="37" height="42" alt="">
+        <span class="brand__name">Gadget<span>BoX</span></span>
+      </a>
+
+      <nav class="nav__links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="shop.html" class="is-active" aria-current="page">Shop</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <form class="search" role="search" id="searchForm">
+        <img src="assets/icons/search.svg" width="24" height="24" alt="">
+        <label for="searchInput" class="visually-hidden">Search for products</label>
+        <input type="search" id="searchInput" placeholder="Search for products..." autocomplete="off">
+      </form>
+
+      <div class="nav__actions">
+        <a href="wishlist.html" class="nav-icon nav-icon--wishlist" aria-label="Wishlist">
+          <img src="assets/icons/nav-wishlist.svg" width="32" height="32" alt="">
+        </a>
+        <a href="cart.html" class="nav-icon nav-icon--cart cart-btn" aria-label="Cart, 0 items" id="cartBtn">
+          <img class="nav-icon__desk" src="assets/icons/nav-cart.svg" width="32" height="32" alt="">
+          <img class="nav-icon__mob" src="assets/icons/cart.svg" width="28" height="28" alt="">
+          <span class="cart-btn__count" id="cartCount">0</span>
+        </a>
+        <a href="account.html" class="nav-icon nav-icon--account" aria-label="My account">
+          <img src="assets/icons/nav-account.svg" width="32" height="32" alt="">
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="shop.html" class="is-active" aria-current="page">Shop</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="mobile-menu__auth">
+        <a href="#" class="btn btn--dark">Sign Up</a>
+        <a href="#" class="btn btn--primary">Log In</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="shop container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li aria-current="page">Shop</li>
+      </ol>
+    </nav>
+
+    <h1 class="visually-hidden">Shop all products</h1>
+
+    <!-- Mobile: Filter / Sort -->
+    <div class="shop-toolbar">
+      <button type="button" class="shop-toolbar__btn" data-open-filters>
+        <img src="assets/icons/filter.svg" width="20" height="20" alt="">
+        Filter<span class="shop-toolbar__count" id="filterCount" hidden></span>
+      </button>
+      <button type="button" class="shop-toolbar__btn" data-open-filters="sort">
+        <img src="assets/icons/sort.svg" width="20" height="20" alt="">
+        Sort
+      </button>
+    </div>
+
+    <div class="shop__layout">
+      <!-- ============ FILTERS (sidebar on desktop, drawer on mobile) ============ -->
+      <aside class="shop-filters" id="shopFilters" aria-label="Product filters">
+        <div class="filters-drawer__bar">
+          <h2 id="filtersTitle">Filters</h2>
+          <button type="button" class="filters-drawer__close" id="filtersClose" aria-label="Close filters">
+            <img src="assets/icons/close.svg" width="24" height="24" alt="">
+          </button>
+        </div>
+
+        <form class="filters" id="filterForm" novalidate>
+          <div class="filters__search">
+            <label for="sideSearch" class="visually-hidden">Search products</label>
+            <input type="search" id="sideSearch" name="q" placeholder="Search" autocomplete="off">
+            <button type="submit" aria-label="Search">
+              <img src="assets/icons/search-white.svg" width="21" height="21" alt="">
+            </button>
+          </div>
+
+          <div class="filters__groups">
+            <!-- Category -->
+            <section class="f-group" data-group="cat">
+              <h3 class="f-group__head">
+                <button type="button" aria-expanded="true" aria-controls="fg-cat">
+                  Category
+                  <img class="f-chev f-chev--desk" src="assets/icons/chevron-right.svg" width="24" height="24" alt="">
+                  <img class="f-chev f-chev--mob" src="assets/icons/chevron-up.svg" width="24" height="24" alt="">
+                </button>
+              </h3>
+              <fieldset class="f-group__body" id="fg-cat">
+                <legend class="visually-hidden">Category</legend>
+                <label class="f-opt"><input type="radio" name="cat" value="all" checked><span>All</span></label>
+                <!-- Same categories as the homepage strip; it links here as shop.html?cat=value -->
+                <label class="f-opt"><input type="radio" name="cat" value="desktop"><span>Desktops</span></label>
+                <label class="f-opt"><input type="radio" name="cat" value="laptop"><span>Laptops</span></label>
+                <label class="f-opt"><input type="radio" name="cat" value="monitor"><span>Monitors</span></label>
+                <label class="f-opt"><input type="radio" name="cat" value="tab"><span>Tabs</span></label>
+                <label class="f-opt"><input type="radio" name="cat" value="phone"><span>Phones</span></label>
+                <label class="f-opt"><input type="radio" name="cat" value="headphone"><span>Headphones</span></label>
+                <label class="f-opt"><input type="radio" name="cat" value="ledtv"><span>LED TVs</span></label>
+                <label class="f-opt"><input type="radio" name="cat" value="gaming"><span>Gaming</span></label>
+                <label class="f-opt"><input type="radio" name="cat" value="accessories"><span>Accessories</span></label>
+                <label class="f-opt"><input type="radio" name="cat" value="gadgets"><span>Gadgets</span></label>
+                <label class="f-opt"><input type="radio" name="cat" value="camera"><span>Cameras</span></label>
+              </fieldset>
+            </section>
+
+            <!-- Brands -->
+            <section class="f-group" data-group="brand">
+              <h3 class="f-group__head">
+                <button type="button" aria-expanded="true" aria-controls="fg-brand">
+                  Brands
+                  <img class="f-chev f-chev--desk" src="assets/icons/chevron-right.svg" width="24" height="24" alt="">
+                  <img class="f-chev f-chev--mob" src="assets/icons/chevron-up.svg" width="24" height="24" alt="">
+                </button>
+              </h3>
+              <fieldset class="f-group__body" id="fg-brand">
+                <legend class="visually-hidden">Brands</legend>
+                <label class="f-opt"><input type="radio" name="brand" value="samsung"><span>Samsung</span></label>
+                <label class="f-opt"><input type="radio" name="brand" value="lenovo"><span>Lenovo</span></label>
+                <label class="f-opt"><input type="radio" name="brand" value="apple"><span>Apple</span></label>
+                <label class="f-opt"><input type="radio" name="brand" value="huawei"><span>Huawei</span></label>
+                <label class="f-opt"><input type="radio" name="brand" value="jbl"><span>JBL</span></label>
+                <label class="f-opt"><input type="radio" name="brand" value="nokia"><span>Nokia</span></label>
+              </fieldset>
+            </section>
+
+            <!-- Rating -->
+            <section class="f-group" data-group="rating">
+              <h3 class="f-group__head">
+                <button type="button" aria-expanded="true" aria-controls="fg-rating">
+                  Rating
+                  <img class="f-chev f-chev--desk" src="assets/icons/chevron-right.svg" width="24" height="24" alt="">
+                  <img class="f-chev f-chev--mob" src="assets/icons/chevron-up.svg" width="24" height="24" alt="">
+                </button>
+              </h3>
+              <fieldset class="f-group__body f-group__body--rating" id="fg-rating">
+                <legend class="visually-hidden">Minimum rating</legend>
+                <label class="f-opt"><input type="radio" name="rating" value="5"><span class="f-stars" data-stars="5"></span><span class="visually-hidden">5 stars</span></label>
+                <label class="f-opt"><input type="radio" name="rating" value="4"><span class="f-stars" data-stars="4"></span><span class="visually-hidden">4 stars and up</span></label>
+                <label class="f-opt"><input type="radio" name="rating" value="3"><span class="f-stars" data-stars="3"></span><span class="visually-hidden">3 stars and up</span></label>
+                <label class="f-opt"><input type="radio" name="rating" value="2"><span class="f-stars" data-stars="2"></span><span class="visually-hidden">2 stars and up</span></label>
+                <label class="f-opt"><input type="radio" name="rating" value="1"><span class="f-stars" data-stars="1"></span><span class="visually-hidden">1 star and up</span></label>
+              </fieldset>
+            </section>
+
+            <!-- Color -->
+            <section class="f-group" data-group="color">
+              <h3 class="f-group__head">
+                <button type="button" aria-expanded="true" aria-controls="fg-color">
+                  Color
+                  <img class="f-chev f-chev--desk" src="assets/icons/chevron-right.svg" width="24" height="24" alt="">
+                  <img class="f-chev f-chev--mob" src="assets/icons/chevron-up.svg" width="24" height="24" alt="">
+                </button>
+              </h3>
+              <fieldset class="f-group__body" id="fg-color">
+                <legend class="visually-hidden">Color</legend>
+                <label class="f-opt"><input type="radio" name="color" value="black"><span>Black</span></label>
+                <label class="f-opt"><input type="radio" name="color" value="white"><span>White</span></label>
+                <label class="f-opt"><input type="radio" name="color" value="red"><span>Red</span></label>
+                <label class="f-opt"><input type="radio" name="color" value="blue"><span>Blue</span></label>
+                <label class="f-opt"><input type="radio" name="color" value="green"><span>Green</span></label>
+                <label class="f-opt"><input type="radio" name="color" value="silver"><span>Silver</span></label>
+              </fieldset>
+            </section>
+
+            <!-- Price range -->
+            <section class="f-group" data-group="price">
+              <h3 class="f-group__head">
+                <button type="button" aria-expanded="true" aria-controls="fg-price">
+                  Price Range
+                  <img class="f-chev f-chev--desk" src="assets/icons/chevron-right.svg" width="24" height="24" alt="">
+                  <img class="f-chev f-chev--mob" src="assets/icons/chevron-up.svg" width="24" height="24" alt="">
+                </button>
+              </h3>
+              <div class="f-group__body f-group__body--price" id="fg-price">
+                <div class="f-field">
+                  <label for="priceMin">Minimum Price</label>
+                  <input type="number" id="priceMin" name="min" min="0" step="100" inputmode="numeric" placeholder="Enter Price">
+                </div>
+                <div class="f-field">
+                  <label for="priceMax">Maximum Price</label>
+                  <input type="number" id="priceMax" name="max" min="0" step="100" inputmode="numeric" placeholder="Enter Price">
+                </div>
+              </div>
+            </section>
+
+            <!-- Sales -->
+            <section class="f-group f-group--alt" data-group="sales">
+              <h3 class="f-group__head">
+                <button type="button" aria-expanded="true" aria-controls="fg-sales">
+                  Sales
+                  <img class="f-chev f-chev--desk" src="assets/icons/chevron-right.svg" width="24" height="24" alt="">
+                  <img class="f-chev f-chev--mob" src="assets/icons/chevron-up.svg" width="24" height="24" alt="">
+                </button>
+              </h3>
+              <fieldset class="f-group__body" id="fg-sales">
+                <legend class="visually-hidden">Sales</legend>
+                <label class="f-opt"><input type="radio" name="sales" value="low"><span>Low</span></label>
+                <label class="f-opt"><input type="radio" name="sales" value="medium"><span>Medium</span></label>
+                <label class="f-opt"><input type="radio" name="sales" value="high"><span>High</span></label>
+              </fieldset>
+            </section>
+
+            <!-- Sort -->
+            <section class="f-group f-group--alt" data-group="sort" id="sortGroup">
+              <h3 class="f-group__head">
+                <button type="button" aria-expanded="true" aria-controls="fg-sort">
+                  Sort By Price
+                  <img class="f-chev f-chev--desk" src="assets/icons/chevron-right.svg" width="24" height="24" alt="">
+                  <img class="f-chev f-chev--mob" src="assets/icons/chevron-up.svg" width="24" height="24" alt="">
+                </button>
+              </h3>
+              <fieldset class="f-group__body" id="fg-sort">
+                <legend class="visually-hidden">Sort by price</legend>
+                <label class="f-opt"><input type="radio" name="sort" value="asc"><span>Low to high</span></label>
+                <label class="f-opt"><input type="radio" name="sort" value="desc"><span>High to low</span></label>
+              </fieldset>
+            </section>
+          </div>
+        </form>
+
+        <div class="filters-drawer__actions">
+          <button type="button" class="btn btn--outline" id="filtersClear">Clear All</button>
+          <button type="button" class="btn btn--primary" id="filtersApply">Apply Filters</button>
+        </div>
+      </aside>
+      <div class="filters-backdrop" id="filtersBackdrop" hidden></div>
+
+      <!-- ============ PRODUCTS ============ -->
+      <section class="shop__results" aria-label="Products">
+        <p class="filter-status shop__status" id="shopStatus" aria-live="polite" hidden></p>
+        <div class="product-grid shop-grid" id="shopGrid"></div>
+        <div class="empty-state" id="shopEmpty" hidden>
+          <p>No products match these filters.</p>
+          <button type="button" class="btn btn--primary" data-clear-filters>Clear all filters</button>
+        </div>
+        <button type="button" class="btn btn--primary shop__more" id="loadMore" hidden>Load More</button>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="index.html" class="brand brand--footer" aria-label="GadgetBoX home">
+            <img src="assets/icons/logo-footer.svg" width="54" height="62" alt="">
+            <span class="brand__name">Gadget<span>BoX</span></span>
+          </a>
+          <p>Empowering Your Life with Cutting-Edge Electronics. Unleash the Power of Electronics with Us!</p>
+          <div class="footer__social">
+            <a href="#" aria-label="GitHub"><img src="assets/icons/github.svg" width="24" height="24" alt=""></a>
+            <a href="#" aria-label="Instagram"><img src="assets/icons/instagram.svg" width="24" height="24" alt=""></a>
+            <a href="#" aria-label="YouTube"><img src="assets/icons/youtube.svg" width="24" height="24" alt=""></a>
+          </div>
+        </div>
+
+        <div class="footer__cols">
+          <nav aria-label="Support">
+            <h4 class="footer__heading footer__heading--roboto">SUPPORT</h4>
+            <ul><li><a href="#">FAQ</a></li><li><a href="#">Terms of use</a></li><li><a href="#">Privacy Policy</a></li></ul>
+          </nav>
+          <nav aria-label="Company">
+            <h4 class="footer__heading">COMPANY</h4>
+            <ul><li><a href="#">About us</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Careers</a></li></ul>
+          </nav>
+          <nav aria-label="Shop">
+            <h4 class="footer__heading">SHOP</h4>
+            <ul><li><a href="account.html">My Account</a></li><li><a href="checkout.html">Checkout</a></li><li><a href="cart.html">Cart</a></li></ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; <span id="year">2026</span> GadgetBoX. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ MOBILE TAB BAR ============ -->
+  <nav class="tabbar" aria-label="Quick links">
+    <a href="index.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--home" aria-hidden="true"></span>Home</a>
+    <a href="shop.html" class="tabbar__item is-active" aria-current="page"><span class="tabbar__icon tabbar__icon--shop" aria-hidden="true"></span>Shop</a>
+    <a href="cart.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--cart" aria-hidden="true"></span>Cart</a>
+    <a href="account.html" class="tabbar__item"><span class="tabbar__icon tabbar__icon--account" aria-hidden="true"></span>Account</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/shop.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
